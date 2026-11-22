@@ -7,7 +7,7 @@ import router from '@/router'
 const instance = axios.create({
   // 基础地址：
   // 开发环境走本地代理（比如之前配的 /api），生产环境可能需要填完整域名
-  baseURL: 'http://big-event-vue-api-t.itheima.net',
+  baseURL: '/api',
   timeout: 10000, // 请求超时时间 (10秒)
 })
 
@@ -49,11 +49,14 @@ instance.interceptors.response.use(
     // 错误的默认情况
     // 错误的特殊情况 => 401 权限不足 || token过期 => 拦截到登陆
     if (error.response?.status == 401) {
+      // token 无效或过期：清掉本地 token，回到登录页
+      const userStore = useUserStore()
+      userStore.removeToken()
       router.push('/login')
       return Promise.reject(error)
     }
 
-    ElMessage.error(error.response.data.message || '服务异常')
+    ElMessage.error(error.response?.data?.message || '服务异常')
     return Promise.reject(error)
   },
 )

@@ -1,3 +1,4 @@
+import { useUserStore } from '@/stores'
 import { createRouter, createWebHistory } from 'vue-router'
 
 // createRouter 创建路由实例
@@ -24,6 +25,19 @@ const router = createRouter({
       ],
     },
   ],
+})
+
+// 登陆访问拦截 => 默认直接放行
+// 根据返回值决定放行还是拦截
+// 返回值
+// 1. undfined / true 放行
+// 2. false 拦回from路径
+// 3. 具体路径 或 路径对象 拦截到对应地址
+//    '/login'  { name: 'login' }
+router.beforeEach((to) => {
+  // 如果没有 token 且 访问非登陆页 拦截到login 其它情况放行
+  const userStore = useUserStore()
+  if (!userStore.token && to.path != '/login') return '/login'
 })
 
 export default router
