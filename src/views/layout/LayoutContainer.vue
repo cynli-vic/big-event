@@ -95,7 +95,7 @@ const handleCommand = async (key) => {
           </el-dropdown></el-header
         >
         <el-main><router-view></router-view></el-main>
-        <el-footer style="text-align: center"> 大事件 ©2023 Created by 黑马程序员 </el-footer>
+        <el-footer style="text-align: center"> 大事件 ©2026 Created by cynli </el-footer>
       </el-container>
     </el-container>
   </div>
